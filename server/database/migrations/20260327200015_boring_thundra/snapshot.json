@@ -1,30 +1,141 @@
 {
-  "version": "8",
+  "type": "base",
+  "version": "10",
   "dialect": "postgres",
   "id": "48eed5f6-c0a9-4f5f-bd10-0657c0bee5bf",
   "prevIds": [
     "00000000-0000-0000-0000-000000000000"
   ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "oauth_accounts"
+      ],
+      "writes": [
+        "s|tbl|public.oauth_accounts",
+        "n|tbl|public.oauth_accounts",
+        "e|tbl|public.oauth_accounts",
+        "n|rel|public.oauth_accounts",
+        "n|type|public.oauth_accounts",
+        "n|rel|public.oauth_accounts_pkey",
+        "n|rel|public.oauth_accounts_providerId_accountId_unique"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "oauth_providers"
+      ],
+      "writes": [
+        "s|tbl|public.oauth_providers",
+        "n|tbl|public.oauth_providers",
+        "e|tbl|public.oauth_providers",
+        "n|rel|public.oauth_providers",
+        "n|type|public.oauth_providers",
+        "n|rel|public.oauth_providers_pkey",
+        "n|rel|public.oauth_providers_type_key"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "users"
+      ],
+      "writes": [
+        "s|tbl|public.users",
+        "n|tbl|public.users",
+        "e|tbl|public.users",
+        "n|rel|public.users",
+        "n|type|public.users",
+        "n|rel|public.users_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "oauth_accounts"
+      ],
+      "writes": [
+        "s|fk|public.oauth_accounts.oauth_accounts_userId_users_id_fkey",
+        "n|fk|public.oauth_accounts.oauth_accounts_userId_users_id_fkey",
+        "e|fk|public.oauth_accounts.oauth_accounts_userId_users_id_fkey",
+        "n|con|public.oauth_accounts.oauth_accounts_userId_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.oauth_accounts",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.oauth_accounts.userId",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "oauth_accounts"
+      ],
+      "writes": [
+        "s|fk|public.oauth_accounts.oauth_accounts_providerId_oauth_providers_id_fkey",
+        "n|fk|public.oauth_accounts.oauth_accounts_providerId_oauth_providers_id_fkey",
+        "e|fk|public.oauth_accounts.oauth_accounts_providerId_oauth_providers_id_fkey",
+        "n|con|public.oauth_accounts.oauth_accounts_providerId_oauth_providers_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.oauth_accounts",
+        "n|sch|public",
+        "n|tbl|public.oauth_providers",
+        "n|sch|public",
+        "n|col|public.oauth_accounts.providerId",
+        "n|col|public.oauth_providers.id",
+        "e|uniqueness|public.oauth_providers.id"
+      ]
+    }
+  ],
   "ddl": [
     {
-      "isRlsEnabled": false,
+      "schema": "public",
       "name": "oauth_accounts",
-      "entityType": "tables",
-      "schema": "public"
+      "isRlsEnabled": false,
+      "entityType": "tables"
     },
     {
-      "isRlsEnabled": false,
+      "schema": "public",
       "name": "oauth_providers",
-      "entityType": "tables",
-      "schema": "public"
-    },
-    {
       "isRlsEnabled": false,
-      "name": "users",
-      "entityType": "tables",
-      "schema": "public"
+      "entityType": "tables"
     },
     {
+      "schema": "public",
+      "name": "users",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "table": "oauth_accounts",
+      "name": "id",
       "type": "uuid",
       "typeSchema": null,
       "notNull": true,
@@ -32,12 +143,12 @@
       "default": "uuidv7()",
       "generated": null,
       "identity": null,
-      "name": "id",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "oauth_accounts"
+      "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "oauth_accounts",
+      "name": "userId",
       "type": "uuid",
       "typeSchema": null,
       "notNull": true,
@@ -45,12 +156,12 @@
       "default": null,
       "generated": null,
       "identity": null,
-      "name": "userId",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "oauth_accounts"
+      "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "oauth_accounts",
+      "name": "providerId",
       "type": "integer",
       "typeSchema": null,
       "notNull": true,
@@ -58,12 +169,12 @@
       "default": null,
       "generated": null,
       "identity": null,
-      "name": "providerId",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "oauth_accounts"
+      "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "oauth_accounts",
+      "name": "accountId",
       "type": "varchar",
       "typeSchema": null,
       "notNull": true,
@@ -71,12 +182,12 @@
       "default": null,
       "generated": null,
       "identity": null,
-      "name": "accountId",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "oauth_accounts"
+      "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "oauth_accounts",
+      "name": "createdAt",
       "type": "timestamp with time zone",
       "typeSchema": null,
       "notNull": true,
@@ -84,12 +195,12 @@
       "default": "now()",
       "generated": null,
       "identity": null,
-      "name": "createdAt",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "oauth_accounts"
+      "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "oauth_providers",
+      "name": "id",
       "type": "serial",
       "typeSchema": null,
       "notNull": true,
@@ -97,25 +208,12 @@
       "default": null,
       "generated": null,
       "identity": null,
-      "name": "id",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "oauth_providers"
+      "entityType": "columns"
     },
     {
-      "type": "varchar(32)",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
+      "schema": "public",
+      "table": "oauth_providers",
       "name": "type",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "oauth_providers"
-    },
-    {
       "type": "varchar(32)",
       "typeSchema": null,
       "notNull": true,
@@ -123,12 +221,25 @@
       "default": null,
       "generated": null,
       "identity": null,
-      "name": "name",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "oauth_providers"
+      "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "oauth_providers",
+      "name": "name",
+      "type": "varchar(32)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "oauth_providers",
+      "name": "createdAt",
       "type": "timestamp with time zone",
       "typeSchema": null,
       "notNull": true,
@@ -136,12 +247,12 @@
       "default": "now()",
       "generated": null,
       "identity": null,
-      "name": "createdAt",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "oauth_providers"
+      "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "users",
+      "name": "id",
       "type": "uuid",
       "typeSchema": null,
       "notNull": true,
@@ -149,12 +260,12 @@
       "default": "uuidv7()",
       "generated": null,
       "identity": null,
-      "name": "id",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "users"
+      "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "users",
+      "name": "name",
       "type": "varchar(32)",
       "typeSchema": null,
       "notNull": false,
@@ -162,12 +273,12 @@
       "default": null,
       "generated": null,
       "identity": null,
-      "name": "name",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "users"
+      "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "users",
+      "name": "createdAt",
       "type": "timestamp with time zone",
       "typeSchema": null,
       "notNull": true,
@@ -175,12 +286,12 @@
       "default": "now()",
       "generated": null,
       "identity": null,
-      "name": "createdAt",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "users"
+      "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "users",
+      "name": "isAdmin",
       "type": "boolean",
       "typeSchema": null,
       "notNull": true,
@@ -188,12 +299,12 @@
       "default": "false",
       "generated": null,
       "identity": null,
-      "name": "isAdmin",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "users"
+      "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "oauth_accounts",
+      "name": "oauth_accounts_userId_users_id_fkey",
       "nameExplicit": false,
       "columns": [
         "userId"
@@ -205,12 +316,12 @@
       ],
       "onUpdate": "CASCADE",
       "onDelete": "CASCADE",
-      "name": "oauth_accounts_userId_users_id_fkey",
-      "entityType": "fks",
-      "schema": "public",
-      "table": "oauth_accounts"
+      "entityType": "fks"
     },
     {
+      "schema": "public",
+      "table": "oauth_accounts",
+      "name": "oauth_accounts_providerId_oauth_providers_id_fkey",
       "nameExplicit": false,
       "columns": [
         "providerId"
@@ -222,64 +333,60 @@
       ],
       "onUpdate": "CASCADE",
       "onDelete": "CASCADE",
-      "name": "oauth_accounts_providerId_oauth_providers_id_fkey",
-      "entityType": "fks",
-      "schema": "public",
-      "table": "oauth_accounts"
+      "entityType": "fks"
     },
     {
-      "columns": [
-        "id"
-      ],
-      "nameExplicit": false,
-      "name": "oauth_accounts_pkey",
       "schema": "public",
       "table": "oauth_accounts",
-      "entityType": "pks"
-    },
-    {
+      "name": "oauth_accounts_pkey",
       "columns": [
         "id"
       ],
       "nameExplicit": false,
-      "name": "oauth_providers_pkey",
+      "entityType": "pks"
+    },
+    {
       "schema": "public",
       "table": "oauth_providers",
-      "entityType": "pks"
-    },
-    {
+      "name": "oauth_providers_pkey",
       "columns": [
         "id"
       ],
       "nameExplicit": false,
-      "name": "users_pkey",
-      "schema": "public",
-      "table": "users",
       "entityType": "pks"
     },
     {
+      "schema": "public",
+      "table": "users",
+      "name": "users_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "oauth_accounts",
+      "name": "oauth_accounts_providerId_accountId_unique",
       "nameExplicit": false,
       "columns": [
         "providerId",
         "accountId"
       ],
       "nullsNotDistinct": false,
-      "name": "oauth_accounts_providerId_accountId_unique",
-      "entityType": "uniques",
-      "schema": "public",
-      "table": "oauth_accounts"
+      "entityType": "uniques"
     },
     {
+      "schema": "public",
+      "table": "oauth_providers",
+      "name": "oauth_providers_type_key",
       "nameExplicit": false,
       "columns": [
         "type"
       ],
       "nullsNotDistinct": false,
-      "name": "oauth_providers_type_key",
-      "schema": "public",
-      "table": "oauth_providers",
       "entityType": "uniques"
     }
-  ],
-  "renames": []
+  ]
 }

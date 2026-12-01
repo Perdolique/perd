@@ -127,7 +127,7 @@ function createClient(initialCookie = '') {
 
     const response = await harness.fetch(`${origin}${path}`, {
       method,
-      headers,
+      headers: Object.fromEntries(headers),
       body: requestBody,
       redirect: 'manual'
     })

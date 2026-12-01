@@ -1,0 +1,10 @@
+# Tests and fixtures
+**/__tests__/** linguist-generated
+/tests/** linguist-generated
+/test-utils/** linguist-generated
+
+# Generated outputs
+/pnpm-lock.yaml linguist-generated
+/server/database/migrations/**/snapshot.json linguist-generated
+/server/types/worker-configuration.d.ts linguist-generated
+/public/images/login-background-*.avif linguist-generated

@@ -160,11 +160,6 @@ export default defineNuxtConfig({
     enabled: true
   },
 
-  devServer: {
-    // Nuxt 4.6.4 resolves an unset host to an object, which breaks the CLI host check.
-    host: 'localhost'
-  },
-
   imports: {
     autoImport: false
   },

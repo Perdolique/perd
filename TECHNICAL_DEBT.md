@@ -8,29 +8,19 @@ Remove this hold after the installed toolchain supports the replacement compiler
 
 ## vue-tsc code generation regressions
 
-Keep `vue-tsc` at 3.3.11 until the code generation regressions are fixed. [Upstream issue #6240](https://github.com/vuejs/language-tools/issues/6240) remains open. Version 3.3.12 treats `//` inside inline URL strings as a line comment when it generates single-line component props. The `https://example.com/product` placeholder in `app/components/equipment/EquipmentItemEditor.vue` triggers this bug. The generated TypeScript becomes invalid and reports `TS2304` for existing template bindings and `TS6133` for their declarations. Version 3.3.14 also crashes this project's type check with `Debug Failure. Expected -12426 >= 0` in TypeScript's diagnostic location check. The same project passes with 3.3.11.
+Keep `vue-tsc` at 3.3.11 until a release includes the [fix for upstream issue #6240](https://github.com/vuejs/language-tools/pull/6371). Versions from 3.3.12 treat `//` inside inline URL strings as a line comment when they generate single-line component props. The `https://example.com/product` placeholder in `app/components/equipment/EquipmentItemEditor.vue` triggers this bug. The generated TypeScript becomes invalid and reports `TS2304` for existing template bindings and `TS6133` for their declarations. Version 3.3.14 also crashes this project's type check with `Debug Failure. Expected -12426 >= 0` in TypeScript's diagnostic location check. The same project passes with 3.3.11.
 
 This hold also delays the 3.3.12 security fix for inline compiler plugins. After upstream publishes a fixed release, update `vue-tsc` without changing the placeholder and run `vp run test:typecheck`. Remove this entry after that check passes.
 
-## Nuxt DevTools 4 opt-in
+## Nuxt DevTools 4 dependencies
 
-Nuxt 4.6 bundles Nuxt DevTools 3. The `@nuxt/devtools` override in `pnpm-workspace.yaml` uses the exact root dependency version so Nuxt and its modules use DevTools 4 together. The existing `devtools.enabled` setting stays enabled. Browser authorization stays enabled too.
+Nuxt loads the directly installed Nuxt DevTools 4 when `devtools.enabled` is true. Nuxt Hints 1.1.6 still calls the deprecated `extendServerRpc` bridge and emits `NDT_DEP_0003`. `vite-plugin-vue-devtools` 9.0.0-rc.4 still declares a `@vitejs/devtools ^0.7.6` peer while Nuxt DevTools 4.3.0 uses 0.8.3. Keep these upstream diagnostics visible. Remove this entry when the installed versions resolve both warnings.
 
-Nuxt Hints 1.1.5 still calls the deprecated `extendServerRpc` bridge and emits `NDT_DEP_0003` with DevTools 4. `vite-plugin-vue-devtools` 9.0.0-rc.3 still declares a `@vitejs/devtools ^0.7.6` peer while Nuxt DevTools 4.2.0 uses 0.8.3. The authorized Nuxt panel loads with that peer warning. Keep these upstream diagnostics visible rather than suppressing them.
-
-Remove the override when the installed Nuxt version bundles DevTools 4. Start the dev server and verify the Nuxt group opens in the Vite DevTools panel.
-
-## Nuxt 4.6 compatibility workarounds
-
-### Development server hostname
-
-Nuxt 4.6.4 resolves an unset `devServer.host` to an empty object. Nuxt CLI 4.0.1 stores that value in `node_modules/.cache/nuxt/dev-server.json`, then calls `.toLowerCase()` on it during the next eager server startup. `devServer.host: 'localhost'` keeps the local default address explicit and prevents that crash. CLI host flags and the supported host environment variables still take precedence.
-
-Remove the explicit host after the installed Nuxt schema and CLI handle an unset hostname. Verify two consecutive starts of `vp run dev` without a host flag or host environment variable. If an older run left an object-valued hostname in the generated hint file, remove that invalid cache file before starting the server.
+## Nuxt compatibility workarounds
 
 ### Portable request type inference
 
-Nuxt 4.6's portable `defineEventHandler` returns `EventHandler<Result>` without the callback's body or query shape. Nitro 2's request type extractor only reads `H3Event<Request>`. `shared/types/api-request.d.ts` preserves the callback type and carries each validator's input on `ApiRequestEvent`. The public `server:routes` hook registers its request type extractors after the server builder has registered its own hooks. The extractors fall back to Nitro's public types for module-owned H3 routes.
+Nuxt's portable `defineHandler`, also exported as `defineEventHandler`, returns `EventHandler<Result>` without the callback's body or query shape. Nitro 2's request type extractor only reads `H3Event<Request>`. `shared/types/api-request.d.ts` preserves the callback type and carries each validator's input on `ApiRequestEvent`. The public `server:routes` hook registers its request type extractors after the server builder has registered its own hooks. The extractors fall back to Nitro's public types for module-owned H3 routes.
 
 Remove the declaration bridge and route hook after Nuxt preserves portable body and query contracts itself. Run `vp run test:typecheck` with the existing API request type assertions before removing them. Keep request input types based on the existing validation schemas and keep handler response types explicit.
 

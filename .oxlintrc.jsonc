@@ -143,7 +143,9 @@
       "eslint/max-lines": "off",
       "import/no-namespace": "off",
       "import/no-relative-parent-imports": "off",
-      "vitest/require-mock-type-parameters": "off"
+      "vitest/require-mock-type-parameters": "off",
+      // Worsier owns assertion spacing. The Vitest rule also splits awaited Playwright assertions.
+      "vitest/padding-around-expect-groups": "off"
     }
   }, {
     // Playwright tests use @playwright/test, not Vitest globals

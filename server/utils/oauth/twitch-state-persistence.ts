@@ -78,7 +78,7 @@ async function consumeTwitchOAuthState(database: TwitchStateDatabase, options: T
     ? isNull(twitchOAuthStates.userId)
     : eq(twitchOAuthStates.userId, options.actor.userId)
 
-  const query = sql<ConsumedTwitchOAuthStateRow>`
+  const query = sql`
     DELETE FROM ${twitchOAuthStates}
     WHERE
       ${twitchOAuthStates.stateHash} = ${options.stateHash}
@@ -92,8 +92,7 @@ async function consumeTwitchOAuthState(database: TwitchStateDatabase, options: T
       ${twitchOAuthStates.redirectTo} AS "redirectTo"
   `
 
-  const result = await database.execute(query)
-  const [consumedAttempt] = result.rows
+  const [consumedAttempt] = await database.execute<ConsumedTwitchOAuthStateRow>(query, 'objects')
 
   if (consumedAttempt === undefined) {
     throw createError({

@@ -220,15 +220,15 @@ describe('packing quantities and weight persistence', () => {
       await database.execute(sql`INSERT INTO packing_list_entries ("packingListId", "customName", "isPacked") VALUES (${list.id}, 'Legacy text', true)`)
       await database.execute(sql`INSERT INTO packing_list_entries ("packingListId", "userEquipmentId", "isPacked") VALUES (${list.id}, ${gear.id}, true)`)
 
-      const before = await database.execute(sql`SELECT id, "userEquipmentId", "isPacked", "createdAt", "updatedAt" FROM packing_list_entries ORDER BY id`)
+      const before = await database.execute(sql`SELECT id, "userEquipmentId", "isPacked", "createdAt", "updatedAt" FROM packing_list_entries ORDER BY id`, 'objects')
       const migrationPath = new globalThis.URL(`../../server/database/migrations/${migrationName}/migration.sql`, import.meta.url)
       const migration = await readFile(migrationPath, 'utf8')
 
       await database.execute(sql.raw(migration))
 
-      const after = await database.execute(sql`SELECT id, "userEquipmentId", "isPacked", "createdAt", "updatedAt" FROM packing_list_entries ORDER BY id`)
+      const after = await database.execute(sql`SELECT id, "userEquipmentId", "isPacked", "createdAt", "updatedAt" FROM packing_list_entries ORDER BY id`, 'objects')
 
-      expect(after.rows).toStrictEqual(before.rows)
+      expect(after).toStrictEqual(before)
 
       const rows = await database.select().from(packingListEntries)
       const measurements = rows.map(row => [row.quantity, row.customWeightGrams])
