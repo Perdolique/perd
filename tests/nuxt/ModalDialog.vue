@@ -4,7 +4,7 @@
       Modal dialog browser fixtures
     </h1>
 
-    <div :class="$style.actions">
+    <div v-if="isMounted" :class="$style.actions">
       <PerdButton @click="openCenteredDialog">
         Open centered dialog
       </PerdButton>
@@ -134,6 +134,7 @@
 
 <script lang="ts" setup>
   import { ref } from 'vue'
+  import { useMounted } from '@vueuse/core'
   import { definePageMeta } from '#imports'
   import PerdButton from '~/components/PerdButton.vue'
   import ModalDialog from '~/components/dialogs/ModalDialog.vue'
@@ -143,6 +144,8 @@
     skipAuth: true
   })
 
+  // Playwright can focus server-rendered buttons before Vue attaches their click handlers.
+  const isMounted = useMounted()
   const centeredOpened = ref(false)
   const bottomSheetOpened = ref(false)
   const sideSheetOpened = ref(false)
