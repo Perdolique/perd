@@ -1,1302 +1,1688 @@
 {
-  "version": "8",
+  "type": "diff",
+  "version": "10",
   "dialect": "postgres",
   "id": "b2d0d44b-bccd-4b7d-ae10-85db9ad01231",
   "prevIds": [
     "e86e80af-3e0d-4afc-947d-b01d0f5bf8d4"
   ],
-  "ddl": [
-    {
-      "isRlsEnabled": false,
-      "name": "brands",
-      "entityType": "tables",
-      "schema": "public"
-    },
-    {
-      "isRlsEnabled": false,
-      "name": "category_properties",
-      "entityType": "tables",
-      "schema": "public"
-    },
-    {
-      "isRlsEnabled": false,
-      "name": "contributions",
-      "entityType": "tables",
-      "schema": "public"
-    },
-    {
-      "isRlsEnabled": false,
-      "name": "equipment_categories",
-      "entityType": "tables",
-      "schema": "public"
-    },
-    {
-      "isRlsEnabled": false,
-      "name": "equipment_groups",
-      "entityType": "tables",
-      "schema": "public"
-    },
-    {
-      "isRlsEnabled": false,
-      "name": "equipment_items",
-      "entityType": "tables",
-      "schema": "public"
-    },
-    {
-      "isRlsEnabled": false,
-      "name": "item_property_values",
-      "entityType": "tables",
-      "schema": "public"
-    },
-    {
-      "isRlsEnabled": false,
-      "name": "oauth_accounts",
-      "entityType": "tables",
-      "schema": "public"
-    },
-    {
-      "isRlsEnabled": false,
-      "name": "oauth_providers",
-      "entityType": "tables",
-      "schema": "public"
-    },
-    {
-      "isRlsEnabled": false,
-      "name": "property_enum_options",
-      "entityType": "tables",
-      "schema": "public"
-    },
-    {
-      "isRlsEnabled": false,
-      "name": "user_equipment",
-      "entityType": "tables",
-      "schema": "public"
-    },
-    {
-      "isRlsEnabled": false,
-      "name": "users",
-      "entityType": "tables",
-      "schema": "public"
-    },
-    {
-      "type": "serial",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "id",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "brands"
-    },
-    {
-      "type": "varchar(128)",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "name",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "brands"
-    },
-    {
-      "type": "varchar(128)",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "slug",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "brands"
-    },
-    {
-      "type": "timestamp with time zone",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": "now()",
-      "generated": null,
-      "identity": null,
-      "name": "createdAt",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "brands"
-    },
-    {
-      "type": "serial",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "id",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "category_properties"
-    },
-    {
-      "type": "integer",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "categoryId",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "category_properties"
-    },
-    {
-      "type": "varchar(64)",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "name",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "category_properties"
-    },
-    {
-      "type": "varchar(128)",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "slug",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "category_properties"
-    },
-    {
-      "type": "varchar(16)",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "dataType",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "category_properties"
-    },
-    {
-      "type": "varchar(16)",
-      "typeSchema": null,
-      "notNull": false,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "unit",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "category_properties"
-    },
-    {
-      "type": "timestamp with time zone",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": "now()",
-      "generated": null,
-      "identity": null,
-      "name": "createdAt",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "category_properties"
-    },
-    {
-      "type": "uuid",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": "uuidv7()",
-      "generated": null,
-      "identity": null,
-      "name": "id",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "contributions"
-    },
-    {
-      "type": "uuid",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "userId",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "contributions"
-    },
-    {
-      "type": "varchar(32)",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "action",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "contributions"
-    },
-    {
-      "type": "uuid",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "targetId",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "contributions"
-    },
-    {
-      "type": "jsonb",
-      "typeSchema": null,
-      "notNull": false,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "metadata",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "contributions"
-    },
-    {
-      "type": "timestamp with time zone",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": "now()",
-      "generated": null,
-      "identity": null,
-      "name": "createdAt",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "contributions"
-    },
-    {
-      "type": "serial",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "id",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "equipment_categories"
-    },
-    {
-      "type": "varchar(64)",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "name",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "equipment_categories"
-    },
-    {
-      "type": "varchar(128)",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "slug",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "equipment_categories"
-    },
-    {
-      "type": "timestamp with time zone",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": "now()",
-      "generated": null,
-      "identity": null,
-      "name": "createdAt",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "equipment_categories"
-    },
-    {
-      "type": "serial",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "id",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "equipment_groups"
-    },
-    {
-      "type": "varchar(64)",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "name",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "equipment_groups"
-    },
-    {
-      "type": "varchar(128)",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "slug",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "equipment_groups"
-    },
-    {
-      "type": "timestamp with time zone",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": "now()",
-      "generated": null,
-      "identity": null,
-      "name": "createdAt",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "equipment_groups"
-    },
-    {
-      "type": "uuid",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": "uuidv7()",
-      "generated": null,
-      "identity": null,
-      "name": "id",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "equipment_items"
-    },
-    {
-      "type": "integer",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "categoryId",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "equipment_items"
-    },
-    {
-      "type": "integer",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "brandId",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "equipment_items"
-    },
-    {
-      "type": "varchar(256)",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "name",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "equipment_items"
-    },
-    {
-      "type": "varchar(16)",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": "'approved'",
-      "generated": null,
-      "identity": null,
-      "name": "status",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "equipment_items"
-    },
-    {
-      "type": "uuid",
-      "typeSchema": null,
-      "notNull": false,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "createdBy",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "equipment_items"
-    },
-    {
-      "type": "timestamp with time zone",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": "now()",
-      "generated": null,
-      "identity": null,
-      "name": "createdAt",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "equipment_items"
-    },
-    {
-      "type": "timestamp with time zone",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": "now()",
-      "generated": null,
-      "identity": null,
-      "name": "updatedAt",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "equipment_items"
-    },
-    {
-      "type": "serial",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "id",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "item_property_values"
-    },
-    {
-      "type": "uuid",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "itemId",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "item_property_values"
-    },
-    {
-      "type": "integer",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "propertyId",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "item_property_values"
-    },
-    {
-      "type": "varchar",
-      "typeSchema": null,
-      "notNull": false,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "valueText",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "item_property_values"
-    },
-    {
-      "type": "numeric",
-      "typeSchema": null,
-      "notNull": false,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "valueNumber",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "item_property_values"
-    },
-    {
-      "type": "boolean",
-      "typeSchema": null,
-      "notNull": false,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "valueBoolean",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "item_property_values"
-    },
-    {
-      "type": "uuid",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": "uuidv7()",
-      "generated": null,
-      "identity": null,
-      "name": "id",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "oauth_accounts"
-    },
-    {
-      "type": "uuid",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "userId",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "oauth_accounts"
-    },
-    {
-      "type": "integer",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "providerId",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "oauth_accounts"
-    },
-    {
-      "type": "varchar",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "accountId",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "oauth_accounts"
-    },
-    {
-      "type": "timestamp with time zone",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": "now()",
-      "generated": null,
-      "identity": null,
-      "name": "createdAt",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "oauth_accounts"
-    },
-    {
-      "type": "serial",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "id",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "oauth_providers"
-    },
-    {
-      "type": "varchar(32)",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "type",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "oauth_providers"
-    },
-    {
-      "type": "varchar(32)",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "name",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "oauth_providers"
-    },
-    {
-      "type": "timestamp with time zone",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": "now()",
-      "generated": null,
-      "identity": null,
-      "name": "createdAt",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "oauth_providers"
-    },
-    {
-      "type": "serial",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "id",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "property_enum_options"
-    },
-    {
-      "type": "integer",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "propertyId",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "property_enum_options"
-    },
-    {
-      "type": "varchar(64)",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "name",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "property_enum_options"
-    },
-    {
-      "type": "varchar(128)",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "slug",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "property_enum_options"
-    },
-    {
-      "type": "uuid",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": "uuidv7()",
-      "generated": null,
-      "identity": null,
-      "name": "id",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "user_equipment"
-    },
-    {
-      "type": "uuid",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "userId",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "user_equipment"
-    },
-    {
-      "type": "uuid",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "itemId",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "user_equipment"
-    },
-    {
-      "type": "timestamp with time zone",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": "now()",
-      "generated": null,
-      "identity": null,
-      "name": "createdAt",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "user_equipment"
-    },
-    {
-      "type": "uuid",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": "uuidv7()",
-      "generated": null,
-      "identity": null,
-      "name": "id",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "users"
-    },
-    {
-      "type": "varchar(32)",
-      "typeSchema": null,
-      "notNull": false,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "name",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "users"
-    },
-    {
-      "type": "timestamp with time zone",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": "now()",
-      "generated": null,
-      "identity": null,
-      "name": "createdAt",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "users"
-    },
-    {
-      "type": "boolean",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": "false",
-      "generated": null,
-      "identity": null,
-      "name": "isAdmin",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "users"
-    },
-    {
-      "nameExplicit": false,
-      "columns": [
-        "categoryId"
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "brands"
       ],
-      "schemaTo": "public",
-      "tableTo": "equipment_categories",
-      "columnsTo": [
-        "id"
+      "writes": [
+        "s|tbl|public.brands",
+        "n|tbl|public.brands",
+        "e|tbl|public.brands",
+        "n|rel|public.brands",
+        "n|type|public.brands",
+        "n|rel|public.brands_pkey",
+        "n|rel|public.brands_name_key",
+        "n|rel|public.brands_slug_key"
       ],
-      "onUpdate": "CASCADE",
-      "onDelete": "CASCADE",
-      "name": "category_properties_categoryId_equipment_categories_id_fkey",
-      "entityType": "fks",
-      "schema": "public",
-      "table": "category_properties"
+      "reads": [
+        "n|sch|public"
+      ]
     },
     {
-      "nameExplicit": false,
-      "columns": [
-        "userId"
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "category_properties"
       ],
-      "schemaTo": "public",
-      "tableTo": "users",
-      "columnsTo": [
-        "id"
+      "writes": [
+        "s|tbl|public.category_properties",
+        "n|tbl|public.category_properties",
+        "e|tbl|public.category_properties",
+        "n|rel|public.category_properties",
+        "n|type|public.category_properties",
+        "n|rel|public.category_properties_pkey",
+        "n|rel|public.category_properties_categoryId_slug_unique"
       ],
-      "onUpdate": "CASCADE",
-      "onDelete": "CASCADE",
-      "name": "contributions_userId_users_id_fkey",
-      "entityType": "fks",
-      "schema": "public",
-      "table": "contributions"
+      "reads": [
+        "n|sch|public"
+      ]
     },
     {
-      "nameExplicit": false,
-      "columns": [
-        "categoryId"
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "contributions"
       ],
-      "schemaTo": "public",
-      "tableTo": "equipment_categories",
-      "columnsTo": [
-        "id"
+      "writes": [
+        "s|tbl|public.contributions",
+        "n|tbl|public.contributions",
+        "e|tbl|public.contributions",
+        "n|rel|public.contributions",
+        "n|type|public.contributions",
+        "n|rel|public.contributions_pkey"
       ],
-      "onUpdate": "CASCADE",
-      "onDelete": "CASCADE",
-      "name": "equipment_items_categoryId_equipment_categories_id_fkey",
-      "entityType": "fks",
-      "schema": "public",
-      "table": "equipment_items"
+      "reads": [
+        "n|sch|public"
+      ]
     },
     {
-      "nameExplicit": false,
-      "columns": [
-        "brandId"
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "equipment_categories"
       ],
-      "schemaTo": "public",
-      "tableTo": "brands",
-      "columnsTo": [
-        "id"
+      "writes": [
+        "s|tbl|public.equipment_categories",
+        "n|tbl|public.equipment_categories",
+        "e|tbl|public.equipment_categories",
+        "n|rel|public.equipment_categories",
+        "n|type|public.equipment_categories",
+        "n|rel|public.equipment_categories_pkey",
+        "n|rel|public.equipment_categories_slug_key"
       ],
-      "onUpdate": "CASCADE",
-      "onDelete": "CASCADE",
-      "name": "equipment_items_brandId_brands_id_fkey",
-      "entityType": "fks",
-      "schema": "public",
-      "table": "equipment_items"
+      "reads": [
+        "n|sch|public"
+      ]
     },
     {
-      "nameExplicit": false,
-      "columns": [
-        "createdBy"
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "equipment_groups"
       ],
-      "schemaTo": "public",
-      "tableTo": "users",
-      "columnsTo": [
-        "id"
+      "writes": [
+        "s|tbl|public.equipment_groups",
+        "n|tbl|public.equipment_groups",
+        "e|tbl|public.equipment_groups",
+        "n|rel|public.equipment_groups",
+        "n|type|public.equipment_groups",
+        "n|rel|public.equipment_groups_pkey",
+        "n|rel|public.equipment_groups_slug_key"
       ],
-      "onUpdate": "CASCADE",
-      "onDelete": "SET NULL",
-      "name": "equipment_items_createdBy_users_id_fkey",
-      "entityType": "fks",
-      "schema": "public",
-      "table": "equipment_items"
+      "reads": [
+        "n|sch|public"
+      ]
     },
     {
-      "nameExplicit": false,
-      "columns": [
-        "itemId"
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "equipment_items"
       ],
-      "schemaTo": "public",
-      "tableTo": "equipment_items",
-      "columnsTo": [
-        "id"
+      "writes": [
+        "s|tbl|public.equipment_items",
+        "n|tbl|public.equipment_items",
+        "e|tbl|public.equipment_items",
+        "n|rel|public.equipment_items",
+        "n|type|public.equipment_items",
+        "n|rel|public.equipment_items_pkey"
       ],
-      "onUpdate": "CASCADE",
-      "onDelete": "CASCADE",
-      "name": "item_property_values_itemId_equipment_items_id_fkey",
-      "entityType": "fks",
-      "schema": "public",
-      "table": "item_property_values"
+      "reads": [
+        "n|sch|public"
+      ]
     },
     {
-      "nameExplicit": false,
-      "columns": [
-        "propertyId"
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "item_property_values"
       ],
-      "schemaTo": "public",
-      "tableTo": "category_properties",
-      "columnsTo": [
-        "id"
+      "writes": [
+        "s|tbl|public.item_property_values",
+        "n|tbl|public.item_property_values",
+        "e|tbl|public.item_property_values",
+        "n|rel|public.item_property_values",
+        "n|type|public.item_property_values",
+        "n|rel|public.item_property_values_pkey",
+        "n|rel|public.item_property_values_itemId_propertyId_unique"
       ],
-      "onUpdate": "CASCADE",
-      "onDelete": "CASCADE",
-      "name": "item_property_values_propertyId_category_properties_id_fkey",
-      "entityType": "fks",
-      "schema": "public",
-      "table": "item_property_values"
+      "reads": [
+        "n|sch|public"
+      ]
     },
     {
-      "nameExplicit": false,
-      "columns": [
-        "userId"
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "property_enum_options"
       ],
-      "schemaTo": "public",
-      "tableTo": "users",
-      "columnsTo": [
-        "id"
+      "writes": [
+        "s|tbl|public.property_enum_options",
+        "n|tbl|public.property_enum_options",
+        "e|tbl|public.property_enum_options",
+        "n|rel|public.property_enum_options",
+        "n|type|public.property_enum_options",
+        "n|rel|public.property_enum_options_pkey",
+        "n|rel|public.property_enum_options_propertyId_slug_unique"
       ],
-      "onUpdate": "CASCADE",
-      "onDelete": "CASCADE",
-      "name": "oauth_accounts_userId_users_id_fkey",
-      "entityType": "fks",
-      "schema": "public",
-      "table": "oauth_accounts"
+      "reads": [
+        "n|sch|public"
+      ]
     },
     {
-      "nameExplicit": false,
-      "columns": [
-        "providerId"
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "user_equipment"
       ],
-      "schemaTo": "public",
-      "tableTo": "oauth_providers",
-      "columnsTo": [
-        "id"
+      "writes": [
+        "s|tbl|public.user_equipment",
+        "n|tbl|public.user_equipment",
+        "e|tbl|public.user_equipment",
+        "n|rel|public.user_equipment",
+        "n|type|public.user_equipment",
+        "n|rel|public.user_equipment_pkey",
+        "n|rel|public.user_equipment_userId_itemId_unique"
       ],
-      "onUpdate": "CASCADE",
-      "onDelete": "CASCADE",
-      "name": "oauth_accounts_providerId_oauth_providers_id_fkey",
-      "entityType": "fks",
-      "schema": "public",
-      "table": "oauth_accounts"
+      "reads": [
+        "n|sch|public"
+      ]
     },
     {
-      "nameExplicit": false,
-      "columns": [
-        "propertyId"
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "category_properties"
       ],
-      "schemaTo": "public",
-      "tableTo": "category_properties",
-      "columnsTo": [
-        "id"
+      "writes": [
+        "s|fk|public.category_properties.category_properties_categoryId_equipment_categories_id_fkey",
+        "n|fk|public.category_properties.category_properties_categoryId_equipment_categories_id_fkey",
+        "e|fk|public.category_properties.category_properties_categoryId_equipment_categories_id_fkey",
+        "n|con|public.category_properties.category_properties_categoryId_equipment_categories_id_fkey"
       ],
-      "onUpdate": "CASCADE",
-      "onDelete": "CASCADE",
-      "name": "property_enum_options_propertyId_category_properties_id_fkey",
-      "entityType": "fks",
-      "schema": "public",
-      "table": "property_enum_options"
+      "reads": [
+        "n|tbl|public.category_properties",
+        "n|sch|public",
+        "n|tbl|public.equipment_categories",
+        "n|sch|public",
+        "n|col|public.category_properties.categoryId",
+        "n|col|public.equipment_categories.id",
+        "e|uniqueness|public.equipment_categories.id"
+      ]
     },
     {
-      "nameExplicit": false,
-      "columns": [
-        "userId"
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "contributions"
       ],
-      "schemaTo": "public",
-      "tableTo": "users",
-      "columnsTo": [
-        "id"
+      "writes": [
+        "s|fk|public.contributions.contributions_userId_users_id_fkey",
+        "n|fk|public.contributions.contributions_userId_users_id_fkey",
+        "e|fk|public.contributions.contributions_userId_users_id_fkey",
+        "n|con|public.contributions.contributions_userId_users_id_fkey"
       ],
-      "onUpdate": "CASCADE",
-      "onDelete": "CASCADE",
-      "name": "user_equipment_userId_users_id_fkey",
-      "entityType": "fks",
-      "schema": "public",
-      "table": "user_equipment"
+      "reads": [
+        "n|tbl|public.contributions",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.contributions.userId",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
     },
     {
-      "nameExplicit": false,
-      "columns": [
-        "itemId"
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "equipment_items"
       ],
-      "schemaTo": "public",
-      "tableTo": "equipment_items",
-      "columnsTo": [
-        "id"
+      "writes": [
+        "s|fk|public.equipment_items.equipment_items_categoryId_equipment_categories_id_fkey",
+        "n|fk|public.equipment_items.equipment_items_categoryId_equipment_categories_id_fkey",
+        "e|fk|public.equipment_items.equipment_items_categoryId_equipment_categories_id_fkey",
+        "n|con|public.equipment_items.equipment_items_categoryId_equipment_categories_id_fkey"
       ],
-      "onUpdate": "CASCADE",
-      "onDelete": "CASCADE",
-      "name": "user_equipment_itemId_equipment_items_id_fkey",
-      "entityType": "fks",
-      "schema": "public",
-      "table": "user_equipment"
+      "reads": [
+        "n|tbl|public.equipment_items",
+        "n|sch|public",
+        "n|tbl|public.equipment_categories",
+        "n|sch|public",
+        "n|col|public.equipment_items.categoryId",
+        "n|col|public.equipment_categories.id",
+        "e|uniqueness|public.equipment_categories.id"
+      ]
     },
     {
-      "columns": [
-        "id"
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "equipment_items"
       ],
-      "nameExplicit": false,
-      "name": "brands_pkey",
-      "schema": "public",
-      "table": "brands",
-      "entityType": "pks"
+      "writes": [
+        "s|fk|public.equipment_items.equipment_items_brandId_brands_id_fkey",
+        "n|fk|public.equipment_items.equipment_items_brandId_brands_id_fkey",
+        "e|fk|public.equipment_items.equipment_items_brandId_brands_id_fkey",
+        "n|con|public.equipment_items.equipment_items_brandId_brands_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.equipment_items",
+        "n|sch|public",
+        "n|tbl|public.brands",
+        "n|sch|public",
+        "n|col|public.equipment_items.brandId",
+        "n|col|public.brands.id",
+        "e|uniqueness|public.brands.id"
+      ]
     },
     {
-      "columns": [
-        "id"
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "equipment_items"
       ],
-      "nameExplicit": false,
-      "name": "category_properties_pkey",
-      "schema": "public",
-      "table": "category_properties",
-      "entityType": "pks"
+      "writes": [
+        "s|fk|public.equipment_items.equipment_items_createdBy_users_id_fkey",
+        "n|fk|public.equipment_items.equipment_items_createdBy_users_id_fkey",
+        "e|fk|public.equipment_items.equipment_items_createdBy_users_id_fkey",
+        "n|con|public.equipment_items.equipment_items_createdBy_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.equipment_items",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.equipment_items.createdBy",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
     },
     {
-      "columns": [
-        "id"
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "item_property_values"
       ],
-      "nameExplicit": false,
-      "name": "contributions_pkey",
-      "schema": "public",
-      "table": "contributions",
-      "entityType": "pks"
+      "writes": [
+        "s|fk|public.item_property_values.item_property_values_itemId_equipment_items_id_fkey",
+        "n|fk|public.item_property_values.item_property_values_itemId_equipment_items_id_fkey",
+        "e|fk|public.item_property_values.item_property_values_itemId_equipment_items_id_fkey",
+        "n|con|public.item_property_values.item_property_values_itemId_equipment_items_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.item_property_values",
+        "n|sch|public",
+        "n|tbl|public.equipment_items",
+        "n|sch|public",
+        "n|col|public.item_property_values.itemId",
+        "n|col|public.equipment_items.id",
+        "e|uniqueness|public.equipment_items.id"
+      ]
     },
     {
-      "columns": [
-        "id"
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "item_property_values"
       ],
-      "nameExplicit": false,
-      "name": "equipment_categories_pkey",
-      "schema": "public",
-      "table": "equipment_categories",
-      "entityType": "pks"
+      "writes": [
+        "s|fk|public.item_property_values.item_property_values_propertyId_category_properties_id_fkey",
+        "n|fk|public.item_property_values.item_property_values_propertyId_category_properties_id_fkey",
+        "e|fk|public.item_property_values.item_property_values_propertyId_category_properties_id_fkey",
+        "n|con|public.item_property_values.item_property_values_propertyId_category_properties_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.item_property_values",
+        "n|sch|public",
+        "n|tbl|public.category_properties",
+        "n|sch|public",
+        "n|col|public.item_property_values.propertyId",
+        "n|col|public.category_properties.id",
+        "e|uniqueness|public.category_properties.id"
+      ]
     },
     {
-      "columns": [
-        "id"
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "property_enum_options"
       ],
-      "nameExplicit": false,
-      "name": "equipment_groups_pkey",
-      "schema": "public",
-      "table": "equipment_groups",
-      "entityType": "pks"
+      "writes": [
+        "s|fk|public.property_enum_options.property_enum_options_propertyId_category_properties_id_fkey",
+        "n|fk|public.property_enum_options.property_enum_options_propertyId_category_properties_id_fkey",
+        "e|fk|public.property_enum_options.property_enum_options_propertyId_category_properties_id_fkey",
+        "n|con|public.property_enum_options.property_enum_options_propertyId_category_properties_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.property_enum_options",
+        "n|sch|public",
+        "n|tbl|public.category_properties",
+        "n|sch|public",
+        "n|col|public.property_enum_options.propertyId",
+        "n|col|public.category_properties.id",
+        "e|uniqueness|public.category_properties.id"
+      ]
     },
     {
-      "columns": [
-        "id"
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "user_equipment"
       ],
-      "nameExplicit": false,
-      "name": "equipment_items_pkey",
-      "schema": "public",
-      "table": "equipment_items",
-      "entityType": "pks"
+      "writes": [
+        "s|fk|public.user_equipment.user_equipment_userId_users_id_fkey",
+        "n|fk|public.user_equipment.user_equipment_userId_users_id_fkey",
+        "e|fk|public.user_equipment.user_equipment_userId_users_id_fkey",
+        "n|con|public.user_equipment.user_equipment_userId_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.user_equipment",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.user_equipment.userId",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
     },
     {
-      "columns": [
-        "id"
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "user_equipment"
       ],
-      "nameExplicit": false,
-      "name": "item_property_values_pkey",
-      "schema": "public",
-      "table": "item_property_values",
-      "entityType": "pks"
-    },
-    {
-      "columns": [
-        "id"
+      "writes": [
+        "s|fk|public.user_equipment.user_equipment_itemId_equipment_items_id_fkey",
+        "n|fk|public.user_equipment.user_equipment_itemId_equipment_items_id_fkey",
+        "e|fk|public.user_equipment.user_equipment_itemId_equipment_items_id_fkey",
+        "n|con|public.user_equipment.user_equipment_itemId_equipment_items_id_fkey"
       ],
-      "nameExplicit": false,
-      "name": "oauth_accounts_pkey",
-      "schema": "public",
-      "table": "oauth_accounts",
-      "entityType": "pks"
-    },
-    {
-      "columns": [
-        "id"
-      ],
-      "nameExplicit": false,
-      "name": "oauth_providers_pkey",
-      "schema": "public",
-      "table": "oauth_providers",
-      "entityType": "pks"
-    },
-    {
-      "columns": [
-        "id"
-      ],
-      "nameExplicit": false,
-      "name": "property_enum_options_pkey",
-      "schema": "public",
-      "table": "property_enum_options",
-      "entityType": "pks"
-    },
-    {
-      "columns": [
-        "id"
-      ],
-      "nameExplicit": false,
-      "name": "user_equipment_pkey",
-      "schema": "public",
-      "table": "user_equipment",
-      "entityType": "pks"
-    },
-    {
-      "columns": [
-        "id"
-      ],
-      "nameExplicit": false,
-      "name": "users_pkey",
-      "schema": "public",
-      "table": "users",
-      "entityType": "pks"
-    },
-    {
-      "nameExplicit": false,
-      "columns": [
-        "categoryId",
-        "slug"
-      ],
-      "nullsNotDistinct": false,
-      "name": "category_properties_categoryId_slug_unique",
-      "entityType": "uniques",
-      "schema": "public",
-      "table": "category_properties"
-    },
-    {
-      "nameExplicit": false,
-      "columns": [
-        "itemId",
-        "propertyId"
-      ],
-      "nullsNotDistinct": false,
-      "name": "item_property_values_itemId_propertyId_unique",
-      "entityType": "uniques",
-      "schema": "public",
-      "table": "item_property_values"
-    },
-    {
-      "nameExplicit": false,
-      "columns": [
-        "providerId",
-        "accountId"
-      ],
-      "nullsNotDistinct": false,
-      "name": "oauth_accounts_providerId_accountId_unique",
-      "entityType": "uniques",
-      "schema": "public",
-      "table": "oauth_accounts"
-    },
-    {
-      "nameExplicit": false,
-      "columns": [
-        "propertyId",
-        "slug"
-      ],
-      "nullsNotDistinct": false,
-      "name": "property_enum_options_propertyId_slug_unique",
-      "entityType": "uniques",
-      "schema": "public",
-      "table": "property_enum_options"
-    },
-    {
-      "nameExplicit": false,
-      "columns": [
-        "userId",
-        "itemId"
-      ],
-      "nullsNotDistinct": false,
-      "name": "user_equipment_userId_itemId_unique",
-      "entityType": "uniques",
-      "schema": "public",
-      "table": "user_equipment"
-    },
-    {
-      "nameExplicit": false,
-      "columns": [
-        "name"
-      ],
-      "nullsNotDistinct": false,
-      "name": "brands_name_key",
-      "schema": "public",
-      "table": "brands",
-      "entityType": "uniques"
-    },
-    {
-      "nameExplicit": false,
-      "columns": [
-        "slug"
-      ],
-      "nullsNotDistinct": false,
-      "name": "brands_slug_key",
-      "schema": "public",
-      "table": "brands",
-      "entityType": "uniques"
-    },
-    {
-      "nameExplicit": false,
-      "columns": [
-        "slug"
-      ],
-      "nullsNotDistinct": false,
-      "name": "equipment_categories_slug_key",
-      "schema": "public",
-      "table": "equipment_categories",
-      "entityType": "uniques"
-    },
-    {
-      "nameExplicit": false,
-      "columns": [
-        "slug"
-      ],
-      "nullsNotDistinct": false,
-      "name": "equipment_groups_slug_key",
-      "schema": "public",
-      "table": "equipment_groups",
-      "entityType": "uniques"
-    },
-    {
-      "nameExplicit": false,
-      "columns": [
-        "type"
-      ],
-      "nullsNotDistinct": false,
-      "name": "oauth_providers_type_key",
-      "schema": "public",
-      "table": "oauth_providers",
-      "entityType": "uniques"
+      "reads": [
+        "n|tbl|public.user_equipment",
+        "n|sch|public",
+        "n|tbl|public.equipment_items",
+        "n|sch|public",
+        "n|col|public.user_equipment.itemId",
+        "n|col|public.equipment_items.id",
+        "e|uniqueness|public.equipment_items.id"
+      ]
     }
   ],
-  "renames": []
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "brands",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "category_properties",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "contributions",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "equipment_categories",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "equipment_groups",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "equipment_items",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "item_property_values",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "property_enum_options",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "user_equipment",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "brands",
+        "name": "id",
+        "type": "serial",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "brands",
+        "name": "name",
+        "type": "varchar(128)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "brands",
+        "name": "slug",
+        "type": "varchar(128)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "brands",
+        "name": "createdAt",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "category_properties",
+        "name": "id",
+        "type": "serial",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "category_properties",
+        "name": "categoryId",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "category_properties",
+        "name": "name",
+        "type": "varchar(64)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "category_properties",
+        "name": "slug",
+        "type": "varchar(128)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "category_properties",
+        "name": "dataType",
+        "type": "varchar(16)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "category_properties",
+        "name": "unit",
+        "type": "varchar(16)",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "category_properties",
+        "name": "createdAt",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "contributions",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "contributions",
+        "name": "userId",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "contributions",
+        "name": "action",
+        "type": "varchar(32)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "contributions",
+        "name": "targetId",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "contributions",
+        "name": "metadata",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "contributions",
+        "name": "createdAt",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "equipment_categories",
+        "name": "id",
+        "type": "serial",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "equipment_categories",
+        "name": "name",
+        "type": "varchar(64)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "equipment_categories",
+        "name": "slug",
+        "type": "varchar(128)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "equipment_categories",
+        "name": "createdAt",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "equipment_groups",
+        "name": "id",
+        "type": "serial",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "equipment_groups",
+        "name": "name",
+        "type": "varchar(64)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "equipment_groups",
+        "name": "slug",
+        "type": "varchar(128)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "equipment_groups",
+        "name": "createdAt",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "equipment_items",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "equipment_items",
+        "name": "categoryId",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "equipment_items",
+        "name": "brandId",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "equipment_items",
+        "name": "name",
+        "type": "varchar(256)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "equipment_items",
+        "name": "status",
+        "type": "varchar(16)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'approved'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "equipment_items",
+        "name": "createdBy",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "equipment_items",
+        "name": "createdAt",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "equipment_items",
+        "name": "updatedAt",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "item_property_values",
+        "name": "id",
+        "type": "serial",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "item_property_values",
+        "name": "itemId",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "item_property_values",
+        "name": "propertyId",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "item_property_values",
+        "name": "valueText",
+        "type": "varchar",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "item_property_values",
+        "name": "valueNumber",
+        "type": "numeric",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "item_property_values",
+        "name": "valueBoolean",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "property_enum_options",
+        "name": "id",
+        "type": "serial",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "property_enum_options",
+        "name": "propertyId",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "property_enum_options",
+        "name": "name",
+        "type": "varchar(64)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "property_enum_options",
+        "name": "slug",
+        "type": "varchar(128)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "user_equipment",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "user_equipment",
+        "name": "userId",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "user_equipment",
+        "name": "itemId",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "user_equipment",
+        "name": "createdAt",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "category_properties",
+        "name": "category_properties_categoryId_equipment_categories_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "categoryId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "equipment_categories",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "contributions",
+        "name": "contributions_userId_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "userId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "equipment_items",
+        "name": "equipment_items_categoryId_equipment_categories_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "categoryId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "equipment_categories",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "equipment_items",
+        "name": "equipment_items_brandId_brands_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "brandId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "brands",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "equipment_items",
+        "name": "equipment_items_createdBy_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "createdBy"
+        ],
+        "schemaTo": "public",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "item_property_values",
+        "name": "item_property_values_itemId_equipment_items_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "itemId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "equipment_items",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "item_property_values",
+        "name": "item_property_values_propertyId_category_properties_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "propertyId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "category_properties",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "property_enum_options",
+        "name": "property_enum_options_propertyId_category_properties_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "propertyId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "category_properties",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "user_equipment",
+        "name": "user_equipment_userId_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "userId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "user_equipment",
+        "name": "user_equipment_itemId_equipment_items_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "itemId"
+        ],
+        "schemaTo": "public",
+        "tableTo": "equipment_items",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "brands",
+        "name": "brands_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "category_properties",
+        "name": "category_properties_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "contributions",
+        "name": "contributions_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "equipment_categories",
+        "name": "equipment_categories_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "equipment_groups",
+        "name": "equipment_groups_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "equipment_items",
+        "name": "equipment_items_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "item_property_values",
+        "name": "item_property_values_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "property_enum_options",
+        "name": "property_enum_options_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "user_equipment",
+        "name": "user_equipment_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "category_properties",
+        "name": "category_properties_categoryId_slug_unique",
+        "nameExplicit": false,
+        "columns": [
+          "categoryId",
+          "slug"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "item_property_values",
+        "name": "item_property_values_itemId_propertyId_unique",
+        "nameExplicit": false,
+        "columns": [
+          "itemId",
+          "propertyId"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "property_enum_options",
+        "name": "property_enum_options_propertyId_slug_unique",
+        "nameExplicit": false,
+        "columns": [
+          "propertyId",
+          "slug"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "user_equipment",
+        "name": "user_equipment_userId_itemId_unique",
+        "nameExplicit": false,
+        "columns": [
+          "userId",
+          "itemId"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "brands",
+        "name": "brands_name_key",
+        "nameExplicit": false,
+        "columns": [
+          "name"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "brands",
+        "name": "brands_slug_key",
+        "nameExplicit": false,
+        "columns": [
+          "slug"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "equipment_categories",
+        "name": "equipment_categories_slug_key",
+        "nameExplicit": false,
+        "columns": [
+          "slug"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "equipment_groups",
+        "name": "equipment_groups_slug_key",
+        "nameExplicit": false,
+        "columns": [
+          "slug"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    }
+  ]
 }

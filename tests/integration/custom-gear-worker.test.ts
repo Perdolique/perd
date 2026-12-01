@@ -1308,9 +1308,9 @@ it('preserves old saved gear, uniqueness, and packing-list references through mi
       list AS (INSERT INTO packing_lists ("userId", name) SELECT owner.id, 'Trip' FROM owner RETURNING id),
       entry AS (INSERT INTO packing_list_entries ("packingListId", "userEquipmentId") SELECT list.id, gear.id FROM list, gear RETURNING id)
       SELECT gear.*, entry.id AS "entryId" FROM gear, entry
-    `)
+    `, 'objects')
 
-    const before = required(oldRows.rows[0])
+    const before = required(oldRows[0])
     const migrationPath = new URL(`../../server/database/migrations/${migrationName}/migration.sql`, import.meta.url)
     const migration = await readFile(migrationPath, 'utf8')
 
@@ -1319,9 +1319,9 @@ it('preserves old saved gear, uniqueness, and packing-list references through mi
     const afterRows = await database.execute(sql`
       SELECT gear.*, entry.id AS "entryId" FROM user_equipment gear
       JOIN packing_list_entries entry ON entry."userEquipmentId" = gear.id
-    `)
+    `, 'objects')
 
-    expect(afterRows.rows).toStrictEqual([{
+    expect(afterRows).toStrictEqual([{
       ...before,
       customName: null
     }])
@@ -1355,7 +1355,7 @@ describe('personal gear details migration', () => {
         list AS (INSERT INTO packing_lists ("userId", name) SELECT owner.id, 'Trip' FROM owner RETURNING id),
         entry AS (INSERT INTO packing_list_entries ("packingListId", "userEquipmentId") SELECT list.id, gear.id FROM list, gear RETURNING id, "userEquipmentId")
         SELECT gear.*, entry.id AS "entryId" FROM gear JOIN entry ON entry."userEquipmentId" = gear.id ORDER BY gear.id
-      `)
+      `, 'objects')
 
       const migrationPath = new URL(`../../server/database/migrations/${migrationName}/migration.sql`, import.meta.url)
       const migration = await readFile(migrationPath, 'utf8')
@@ -1365,11 +1365,11 @@ describe('personal gear details migration', () => {
       const afterRows = await database.execute(sql`
         SELECT gear.*, entry.id AS "entryId" FROM user_equipment gear
         JOIN packing_list_entries entry ON entry."userEquipmentId" = gear.id ORDER BY gear.id
-      `)
+      `, 'objects')
 
       const expected = []
 
-      for (const row of beforeRows.rows) {
+      for (const row of beforeRows) {
         expected.push({
           ...row,
           personalName: null,
@@ -1379,8 +1379,8 @@ describe('personal gear details migration', () => {
         })
       }
 
-      expect(beforeRows.rows).toHaveLength(2)
-      expect(afterRows.rows).toStrictEqual(expected)
+      expect(beforeRows).toHaveLength(2)
+      expect(afterRows).toStrictEqual(expected)
 
       await expect(database.execute(sql`
         INSERT INTO user_equipment ("userId", "itemId") SELECT "userId", "itemId" FROM user_equipment WHERE "itemId" IS NOT NULL

@@ -367,9 +367,9 @@ describe('packing list copy persistence', () => {
 
     try {
       await expect.poll(async () => {
-        const locks = await rootDatabase.execute(sql`SELECT 1 FROM pg_locks WHERE locktype = 'advisory' AND classid = hashtext(${schemaName})::bit(32)::bigint AND objid = 792 AND NOT granted`)
+        const locks = await rootDatabase.execute(sql`SELECT 1 FROM pg_locks WHERE locktype = 'advisory' AND classid = hashtext(${schemaName})::bit(32)::bigint AND objid = 792 AND NOT granted`, 'objects')
 
-        return locks.rows.length
+        return locks.length
       }).toBe(1)
 
       await database.update(packingListEntries).set({

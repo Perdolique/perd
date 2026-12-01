@@ -79,7 +79,7 @@ async function copyPackingList(database: CopyDatabase, options: PackingListCopyO
     }
 
     // PostgreSQL evaluates volatile output functions after sorting the source rows.
-    const inserted = await transaction.execute(sql`
+    const inserted = await transaction.execute<never>(sql`
       INSERT INTO ${packingListEntries}
         ("id", "packingListId", "customName", "userEquipmentId", "quantity", "customWeightGrams", "isPacked", "createdAt", "updatedAt")
       SELECT uuidv7(), ${created.id}, "customName", "userEquipmentId", "quantity", "customWeightGrams", false, now(), now()

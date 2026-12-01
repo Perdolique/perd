@@ -30,7 +30,7 @@ type RequestQueryOf<Handler> = [RequestOf<Handler>] extends [never]
 
 declare module 'nuxt/server' {
   /** Preserve the callback type, including its declared request input. */
-  function defineEventHandler<Handler extends EventHandler<unknown>>(handler: Handler): Handler
+  function defineHandler<Handler extends EventHandler<unknown>>(handler: Handler): Handler
 }
 
 export type { ApiRequestEvent, RequestBodyOf, RequestQueryOf }

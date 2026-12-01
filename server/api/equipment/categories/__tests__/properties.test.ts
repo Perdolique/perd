@@ -174,7 +174,10 @@ describe('admin characteristics HTTP boundary', () => {
     const failure = new DrizzleQueryError('select category properties', [], cause)
     const cleanupCause = new Error('raw cleanup cause')
     const cleanup = new Error('cleanup failed', { cause: cleanupCause })
-    const logger = vi.spyOn(console, 'error').mockImplementation((...messages) => { void messages })
+
+    const logger = vi.spyOn(console, 'error').mockImplementation(() => {
+      // Suppress expected console output.
+    })
 
     mocks.mutation.mockRejectedValue(failure)
     mocks.end.mockRejectedValue(cleanup)
@@ -196,7 +199,10 @@ describe('admin characteristics HTTP boundary', () => {
   })
 
   it('does not replace a committed response with a cleanup error', async () => {
-    vi.spyOn(console, 'error').mockImplementation((...messages) => { void messages })
+    vi.spyOn(console, 'error').mockImplementation(() => {
+      // Suppress expected console output.
+    })
+
     mocks.end.mockRejectedValue(new Error('cleanup failed'))
     await expect(createHandler(createTestEvent({}))).resolves.toStrictEqual(snapshot)
   })
@@ -204,7 +210,10 @@ describe('admin characteristics HTTP boundary', () => {
   it('logs client initialization failures and returns a safe error without trying to close a missing client', async () => {
     const cause = new Error('nested configuration cause')
     const failure = new Error('raw configuration failure', { cause })
-    const logger = vi.spyOn(console, 'error').mockImplementation((...messages) => { void messages })
+
+    const logger = vi.spyOn(console, 'error').mockImplementation(() => {
+      // Suppress expected console output.
+    })
 
     mocks.database.mockImplementation(() => { throw failure })
 

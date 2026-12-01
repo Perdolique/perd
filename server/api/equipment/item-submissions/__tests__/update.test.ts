@@ -547,8 +547,8 @@ describe('patch /api/equipment/item-submissions/[id]', () => {
     const technicalError = new Error('database credentials and raw failure')
     const db = createUpdateDb({ contributionError: technicalError })
 
-    const consoleErrorMock = vi.spyOn(console, 'error').mockImplementation((...messages) => {
-      void messages
+    const consoleErrorMock = vi.spyOn(console, 'error').mockImplementation(() => {
+      // Suppress expected console output.
     })
 
     createWebSocketClientMock.mockReturnValue(db.dbWrite)

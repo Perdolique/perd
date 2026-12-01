@@ -334,9 +334,9 @@ async function runRace(change: 'pack' | 'add' | 'remove', resetFirst: boolean) {
 
   try {
     await expect.poll(async () => {
-      const locks = await rootDatabase.execute(sql`SELECT 1 FROM pg_locks WHERE locktype = 'advisory' AND classid = hashtext(${schemaName})::bit(32)::bigint AND objid = 793 AND NOT granted`)
+      const locks = await rootDatabase.execute(sql`SELECT 1 FROM pg_locks WHERE locktype = 'advisory' AND classid = hashtext(${schemaName})::bit(32)::bigint AND objid = 793 AND NOT granted`, 'objects')
 
-      return locks.rows.length
+      return locks.length
     }).toBe(1)
 
     second = resetFirst ? mutate() : clearPacked(eventFor(data))
@@ -347,9 +347,9 @@ async function runRace(change: 'pack' | 'add' | 'remove', resetFirst: boolean) {
         SELECT 1 FROM pg_stat_activity
         WHERE wait_event_type = 'Lock' AND query LIKE '%packing_lists%for update%'
           AND application_name = 'packing-clear-handler'
-      `)
+      `, 'objects')
 
-      return waiting.rows.length
+      return waiting.length
     }).toBe(1)
 
     release.resolve(true)
