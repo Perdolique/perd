@@ -7,7 +7,6 @@ minimumReleaseAgeExcludePrune: true
 minimumReleaseAgeExclude:
   - '@tybys/wasm-util@0.10.4'
   - tsx@4.23.15
-  - valibot@1.5.0
   - '@img/sharp-darwin-arm64@0.35.5'
   - '@img/sharp-darwin-x64@0.35.5'
   - '@img/sharp-freebsd-wasm32@0.35.5'
@@ -36,12 +35,38 @@ minimumReleaseAgeExclude:
   - '@img/sharp-win32-x64@0.35.5'
   - ansi-regex@6.4.0
   - sharp@0.35.5
-  - eslint-config-greenpie@17.23.0
-  - miniflare@5.20261129.0-beta
-  - wrangler@4.170.0
-  - '@cloudflare/workers-utils@0.60.0'
+  - eslint-config-greenpie@17.24.0
+  - miniflare@5.20261203.0-beta
+  - wrangler@4.171.1
+  - '@cloudflare/workers-utils@0.62.0'
   - '@nuxt/devtools-assets@4.3.0'
   - '@nuxt/devtools-kit@4.3.0'
   - '@nuxt/devtools@4.3.0'
+  - '@oxlint/binding-android-arm-eabi@1.97.0'
+  - '@oxlint/binding-android-arm64@1.97.0'
+  - '@oxlint/binding-darwin-arm64@1.97.0'
+  - '@oxlint/binding-darwin-x64@1.97.0'
+  - '@oxlint/binding-freebsd-x64@1.97.0'
+  - '@oxlint/binding-linux-arm-gnueabihf@1.97.0'
+  - '@oxlint/binding-linux-arm-musleabihf@1.97.0'
+  - '@oxlint/binding-linux-arm64-gnu@1.97.0'
+  - '@oxlint/binding-linux-arm64-musl@1.97.0'
+  - '@oxlint/binding-linux-ppc64-gnu@1.97.0'
+  - '@oxlint/binding-linux-riscv64-gnu@1.97.0'
+  - '@oxlint/binding-linux-riscv64-musl@1.97.0'
+  - '@oxlint/binding-linux-s390x-gnu@1.97.0'
+  - '@oxlint/binding-linux-x64-gnu@1.97.0'
+  - '@oxlint/binding-linux-x64-musl@1.97.0'
+  - '@oxlint/binding-openharmony-arm64@1.97.0'
+  - '@oxlint/binding-win32-arm64-msvc@1.97.0'
+  - '@oxlint/binding-win32-ia32-msvc@1.97.0'
+  - '@oxlint/binding-win32-x64-msvc@1.97.0'
+  - '@volar/language-core@2.4.33'
+  - '@volar/language-service@2.4.33'
+  - '@volar/source-map@2.4.33'
+  - '@volar/typescript@2.4.33'
+  - '@vue/language-core@3.4.1'
+  - oxlint@1.97.0
+  - vue-tsc@3.4.1
 publicHoistPattern:
   - h3
