@@ -6,12 +6,6 @@ Keep `typescript` at 6.0.3 while the toolchain relies on its JavaScript compiler
 
 Remove this hold after the installed toolchain supports the replacement compiler API or a verified side-by-side setup. Run `vp run test:typecheck` and focused TypeScript lint checks before removing it.
 
-## vue-tsc code generation regressions
-
-Keep `vue-tsc` at 3.3.11 until a release includes the [fix for upstream issue #6240](https://github.com/vuejs/language-tools/pull/6371). Versions from 3.3.12 treat `//` inside inline URL strings as a line comment when they generate single-line component props. The `https://example.com/product` placeholder in `app/components/equipment/EquipmentItemEditor.vue` triggers this bug. The generated TypeScript becomes invalid and reports `TS2304` for existing template bindings and `TS6133` for their declarations. Version 3.3.14 also crashes this project's type check with `Debug Failure. Expected -12426 >= 0` in TypeScript's diagnostic location check. The same project passes with 3.3.11.
-
-This hold also delays the 3.3.12 security fix for inline compiler plugins. After upstream publishes a fixed release, update `vue-tsc` without changing the placeholder and run `vp run test:typecheck`. Remove this entry after that check passes.
-
 ## Nuxt DevTools 4 dependencies
 
 Nuxt loads the directly installed Nuxt DevTools 4 when `devtools.enabled` is true. Nuxt Hints 1.1.6 still calls the deprecated `extendServerRpc` bridge and emits `NDT_DEP_0003`. `vite-plugin-vue-devtools` 9.0.0-rc.4 still declares a `@vitejs/devtools ^0.7.6` peer while Nuxt DevTools 4.3.0 uses 0.8.3. Keep these upstream diagnostics visible. Remove this entry when the installed versions resolve both warnings.
